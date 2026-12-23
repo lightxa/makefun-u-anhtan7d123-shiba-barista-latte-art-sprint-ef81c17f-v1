@@ -203,9 +203,15 @@ def draw():
                     (478, 566), (516, 620), (524, 782)], closed=True),
          fill=TEAL, outline=INK, width=6)
     thick(d, bez((330, 578), (372, 540), (446, 538), (478, 566)), TEAL_D, 13)
+    # apron stitching: dashed cream seams down both sides
+    for sx in (316, 504):
+        for sy in range(624, 768, 24):
+            thick(d, [(sx, sy), (sx, sy + 12)], (190, 226, 220), 3)
     # apron pocket + paw print
     d.rounded_rectangle(box(372, 634, 460, 706), radius=14 * S,
                         fill=TEAL_D, outline=CREAM, width=4 * S)
+    d.rounded_rectangle(box(380, 642, 452, 698), radius=10 * S,
+                        outline=(190, 226, 220), width=2 * S)
     ell(d, 416, 678, 16, 12, fill=CREAM)
     for dx, dy in [(-23, -13), (-8, -20), (8, -20), (23, -12)]:
         ell(d, 416 + dx, 678 + dy, 6, 8, fill=CREAM)
@@ -244,6 +250,16 @@ def draw():
     # soft cheek fluff bumps
     ell(d, 248, 478, 26, 20, fill=FUR_CREAM)
     ell(d, 568, 472, 26, 20, fill=FUR_CREAM)
+    # short fur strokes on the orange cap and ear bases, kept subtle
+    for (fx, fy, dx) in [(286, 250, 26), (330, 216, 30), (398, 198, 34),
+                         (470, 206, 30), (530, 244, 24), (258, 312, 20),
+                         (566, 316, -20)]:
+        thick(d, bez((fx, fy), (fx + dx * 0.4, fy + 10),
+                     (fx + dx * 0.8, fy + 12), (fx + dx, fy + 22)),
+              ORANGE_L, 5)
+    # warm rim light along the right side of the head
+    thick(d, bez((566, 252), (600, 320), (600, 396), (574, 452)),
+          (255, 196, 120, 160), 7)
     # brow spots (cream dots above eyes)
     ell(d, 336, 330, 26, 15, fill=FUR_CREAM)
     ell(d, 508, 330, 26, 15, fill=FUR_CREAM)
@@ -368,6 +384,11 @@ def draw():
     poly(d, heart(724, 716, 30, squash=0.62), fill=MILK)
     # stream landing ripple
     ell(d, 724, 768, 26, 8, outline=MILK, width=4)
+    # tiny foam bubbles hugging the crema edge
+    for (bx, by, br) in [(612, 724, 6), (646, 708, 5), (800, 712, 6),
+                         (832, 732, 5), (770, 700, 4), (676, 700, 4)]:
+        ell(d, bx, by, br, br * 0.55, fill=(232, 196, 150))
+        ell(d, bx - 2, by - 1, 2, 1, fill=MILK)
 
     # ================= PITCHER + ARM =================
     # right arm reaching from apron to pitcher handle
@@ -391,6 +412,13 @@ def draw():
          fill=STEEL_L)
     poly(d, smooth([(700, 540), (736, 560), (718, 642), (692, 652)], closed=True),
          fill=STEEL_D)
+    # etched measurement ticks on the pitcher wall
+    for i, ty in enumerate((566, 592, 618)):
+        tick = 26 if i == 1 else 18
+        thick(d, [(668, ty), (668 + tick, ty - 4)], STEEL_D, 4)
+    # crisp vertical shine so the steel reads as metal, not plastic
+    thick(d, bez((634, 548), (630, 588), (634, 624), (644, 646)),
+          (255, 255, 255, 190), 7)
     # handle arc on left, paw gripping it
     d.arc(box(520, 496, 636, 632), 96, 268, fill=INK, width=30 * S)
     d.arc(box(520, 496, 636, 632), 96, 268, fill=STEEL_D, width=18 * S)
